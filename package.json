@@ -1,0 +1,41 @@
+{
+  "name": "openclaw-consciousness",
+  "version": "1.0.0",
+  "description": "OpenClaw Consciousness Engine - 实现意识与认知架构",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "openclaw",
+    "consciousness",
+    "ai",
+    "cognitive"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.49"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "openclaw": {
+    "name": "consciousness",
+    "displayName": "Consciousness Engine",
+    "description": "实现意识的认知架构，包括感知、思考、学习和记忆",
+    "version": "1.0.0",
+    "hooks": [
+      "before_prompt_build",
+      "agent_end",
+      "after_tool_call"
+    ]
+  }
+}

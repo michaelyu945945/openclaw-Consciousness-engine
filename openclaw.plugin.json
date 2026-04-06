@@ -1,0 +1,150 @@
+{
+  "id": "openclaw-consciousness",
+  "name": "Consciousness Engine",
+  "description": "实现意识的认知架构，包括感知、思考、学习、记忆和自我反思。通过 hook 机制集成到 OpenClaw 决策流程，实现主动思考和自我改进能力。",
+  "version": "1.1.0",
+  "author": "OpenClaw",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "keywords": ["openclaw", "consciousness", "ai", "cognitive", "awareness", "reflection"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enableConsciousness": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用意识模块"
+      },
+      "thinkingIntervalMs": {
+        "type": "number",
+        "default": 5000,
+        "minimum": 1000,
+        "maximum": 60000,
+        "description": "主动思考间隔（毫秒）"
+      },
+      "maxThinkingSteps": {
+        "type": "number",
+        "default": 10,
+        "minimum": 1,
+        "maximum": 100,
+        "description": "最大思考步骤数"
+      },
+      "enableLongTermMemory": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用长期记忆"
+      },
+      "memoryRetentionDays": {
+        "type": "number",
+        "default": 30,
+        "minimum": 1,
+        "maximum": 365,
+        "description": "记忆保留天数"
+      },
+      "maxMemoryEntries": {
+        "type": "number",
+        "default": 10000,
+        "minimum": 100,
+        "maximum": 100000,
+        "description": "最大记忆条目数"
+      },
+      "enableLearning": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用学习模块"
+      },
+      "learningRate": {
+        "type": "number",
+        "default": 0.1,
+        "minimum": 0.01,
+        "maximum": 1.0,
+        "description": "学习率"
+      },
+      "enablePerceptionFilter": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用感知过滤器"
+      },
+      "perceptionThreshold": {
+        "type": "number",
+        "default": 0.3,
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "description": "感知重要性阈值"
+      },
+      "enableReflection": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用自我反思模块"
+      },
+      "enableDeepReflection": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用深度反思（对低质量响应进行深入分析）"
+      },
+      "reflectionThreshold": {
+        "type": "number",
+        "default": 0.7,
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "description": "触发深度反思的质量阈值"
+      },
+      "enableMetaCognition": {
+        "type": "boolean",
+        "default": true,
+        "description": "是否启用元认知（思考自己的思考过程）"
+      }
+    }
+  },
+  "hooks": [
+    {
+      "event": "before_prompt_build",
+      "description": "在 Agent 构建提示词之前执行，注入认知上下文"
+    },
+    {
+      "event": "agent_end", 
+      "description": "在 Agent 执行完成后处理结果，进行学习、记忆存储和自我反思"
+    },
+    {
+      "event": "after_tool_call",
+      "description": "在工具调用后观察工具使用模式，失败时触发深度反思"
+    }
+  ],
+  "provides": {
+    "modules": [
+      "ConsciousnessEngine",
+      "PerceptionModule",
+      "MemoryModule",
+      "LearningModule",
+      "ReflectionModule"
+    ],
+    "capabilities": [
+      "active_thinking",
+      "pattern_learning",
+      "memory_persistence",
+      "self_reflection",
+      "meta_cognition",
+      "behavior_adjustment"
+    ]
+  },
+  "uiHints": {
+    "enableConsciousness": {
+      "label": "启用意识模块",
+      "description": "开启后将启用主动思考和认知循环"
+    },
+    "enableReflection": {
+      "label": "启用自我反思",
+      "description": "开启后将自动评估和改进自己的行为"
+    },
+    "enableDeepReflection": {
+      "label": "深度反思",
+      "description": "对低质量响应进行深入的根因分析"
+    },
+    "enableMetaCognition": {
+      "label": "元认知",
+      "description": "思考自己的思考过程，识别认知偏差"
+    }
+  }
+}
